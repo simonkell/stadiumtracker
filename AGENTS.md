@@ -26,6 +26,15 @@ npm run start
 npm run lint
 ```
 
+### Testing
+
+```bash
+# Run unit tests with Vitest
+npm test
+```
+
+The project uses Vitest as the unit test runner. Test files are located in `src/lib/` with the `.test.ts` suffix.
+
 ### Database (Prisma)
 
 ```bash
@@ -70,6 +79,7 @@ npm run build
 │   │   ├── utils.ts      # General utilities
 │   │   ├── visits.ts     # Visit tracking logic
 │   │   └── wikipedia-import.ts  # Wikipedia data import
+│   ├── __mocks__/        # Vitest mocks (e.g., prisma)
 │   └── app/              # Next.js App Router files
 │       ├── actions.ts    # Server actions
 │       ├── api/          # API route handlers
@@ -84,6 +94,8 @@ npm run build
 │   └── postinstall-prisma.mjs  # Postinstall hook
 ├── .github/
 │   └── workflows/        # CI/CD workflows
+├── vitest.config.ts      # Vitest configuration
+├── vitest.setup.ts       # Vitest setup file
 ├── Dockerfile            # Multi-stage Docker build
 ├── docker-compose.yml    # Docker Compose configuration
 ├── package.json          # Dependencies and scripts
@@ -94,20 +106,21 @@ npm run build
 
 - **Language**: All code, commits, pull requests, and technical notes must be in English. Status summaries and decision cards to the user are in German.
 - **Branching**: Never commit directly to `main`. Always create a `feat/...` or `fix/...` branch for changes.
-- **Changes**: Keep changes minimal and focused. Since no automated tests exist today, ensure linting and type checking pass before finalizing changes.
+- **Changes**: Keep changes minimal and focused. Ensure linting, type checking, and tests pass before finalizing changes.
 - **Imports**: Place all imports at the top of the file unless there's a specific technical reason (circular imports, conditional imports).
 - **Comments**: Add comments only for non-obvious invariants, workarounds, or subtle ordering/locking requirements. Avoid stating the obvious.
 - **Style**: Follow the existing code style. The project uses ESLint (flat config) and TypeScript strict mode.
 
 ## Testing
 
-**No automated tests exist today.** The repository has no test files (`*.test.*`, `*.spec.*`, `__tests__`, `*.e2e.*`) and no test runner is configured.
+The project uses Vitest as the unit test runner. Test files are located in `src/lib/` with the `.test.ts` suffix.
 
-The only automated checks are:
+The automated checks are:
 - `npm run lint` (ESLint)
 - `npx tsc --noEmit` (TypeScript type checking)
+- `npm test` (Vitest unit tests)
 
-Before marking a task complete, verify both checks pass. If you encounter test failures after 3 fix attempts, stop and provide a summary of the root cause, failing checks, and what was tried.
+Before marking a task complete, verify all checks pass. If you encounter test failures after 3 fix attempts, stop and provide a summary of the root cause, failing checks, and what was tried.
 
 ## Guardrails
 
@@ -115,7 +128,7 @@ Before marking a task complete, verify both checks pass. If you encounter test f
 
 - **Before creating a new feat/fix branch**, sync local main: `git checkout main && git pull --ff-only`.
 - **Never commit directly to `main`** — always create a `feat/...` or `fix/...` branch.
-- **Keep changes minimal and covered by automated tests** — tests must be introduced first, since none exist.
+- **Keep changes minimal and covered by automated tests** — tests must be introduced first.
 - **Lint, typecheck, and any test suite must pass** before a task is finished. After 3 failed fix attempts, stop and summarise root cause, failing checks, and what was tried.
 - **When all checks pass**, push the branch and open a Pull Request via `gh pr create` (never merge into main directly).
 - **Code, commits, PRs, and technical notes in English**; status summaries to the user in German.

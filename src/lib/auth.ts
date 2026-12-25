@@ -11,7 +11,7 @@ function getAuthSecret() {
   return process.env.AUTH_SECRET?.trim() ?? "";
 }
 
-function createAdminToken() {
+export function createAdminToken() {
   const password = getAdminPassword();
   const secret = getAuthSecret();
 
