@@ -34,6 +34,9 @@ yarn-error.log*
 .env*
 prisma/dev.db
 
+# OpenHands agent memory (local only, never commit)
+.openhands/memory/
+
 # vercel
 .vercel
 
