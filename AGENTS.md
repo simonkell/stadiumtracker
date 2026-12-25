@@ -113,9 +113,11 @@ Before marking a task complete, verify both checks pass. If you encounter test f
 
 **Mandatory project rules:**
 
+- **Before creating a new feat/fix branch**, sync local main: `git checkout main && git pull --ff-only`.
 - **Never commit directly to `main`** — always create a `feat/...` or `fix/...` branch.
 - **Keep changes minimal and covered by automated tests** — tests must be introduced first, since none exist.
 - **Lint, typecheck, and any test suite must pass** before a task is finished. After 3 failed fix attempts, stop and summarise root cause, failing checks, and what was tried.
+- **When all checks pass**, push the branch and open a Pull Request via `gh pr create` (never merge into main directly).
 - **Code, commits, PRs, and technical notes in English**; status summaries to the user in German.
 - **Destructive command**: `npm run db:init` recreates the database — never run it against anything but local dev.
 
