@@ -94,6 +94,7 @@ npm run build
 │   └── postinstall-prisma.mjs  # Postinstall hook
 ├── .github/
 │   └── workflows/        # CI/CD workflows
+├── .env.example          # Example environment variables (copy to .env for local dev)
 ├── vitest.config.ts      # Vitest configuration
 ├── vitest.setup.ts       # Vitest setup file
 ├── Dockerfile            # Multi-stage Docker build
@@ -134,6 +135,11 @@ Before marking a task complete, verify all checks pass. If you encounter test fa
 - **Code, commits, PRs, and technical notes in English**; status summaries to the user in German.
 - **Destructive command**: `npm run db:init` recreates the database — never run it against anything but local dev.
 
+**Environment variables:**
+- See `.env.example` for all required environment variables.
+- Never commit `.env` files or actual secrets.
+- Use `DATABASE_URL` for Prisma (SQLite: `file:./dev.db` for local dev).
+
 **Code-specific guardrails (verified by file review):**
 
 - `scripts/init-db.sh`: Uses `SQLITE_DB_PATH` environment variable, defaulting to `prisma/dev.db`. Confirmed destructive: replaces the database file.
@@ -148,12 +154,19 @@ Before marking a task complete, verify all checks pass. If you encounter test fa
 
 ## CI/CD
 
-The only CI workflow is `.github/workflows/publish-ghcr.yml`, which:
+The project has two CI workflows:
 
-1. Builds and pushes a Docker image to GitHub Container Registry on pushes to `main`.
-2. Tags images as `latest` and with the commit SHA.
+1. **`.github/workflows/ci.yml`** - Runs on `push` to `main` and `pull_request`:
+   - `lint`: ESLint for code quality checks
+   - `typecheck`: TypeScript type checking with `tsc --noEmit`
+   - `test`: Vitest unit tests
+   - `build`: Next.js production build
+   - Node.js version matches the Dockerfile (Node 22)
+   - Uses npm caching for faster runs
 
-There is no lint/typecheck/test CI pipeline. The `build` script runs `next build --webpack`.
+2. **`.github/workflows/publish-ghcr.yml`** - Publishes Docker images to GitHub Container Registry on pushes to `main`.
+
+Before merging, ensure all local checks pass: `npm run lint`, `npx tsc --noEmit`, `npm test`, and `npm run build`.
 
 ## Docker
 
