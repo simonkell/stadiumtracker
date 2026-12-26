@@ -5,7 +5,7 @@ FROM base AS deps
 COPY package.json package-lock.json prisma.config.ts ./
 COPY prisma ./prisma
 COPY scripts/postinstall-prisma.mjs ./scripts/postinstall-prisma.mjs
-RUN npm ci
+RUN npm install --legacy-peer-deps
 
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
@@ -17,7 +17,7 @@ FROM base AS runner-deps
 COPY package.json package-lock.json prisma.config.ts ./
 COPY prisma ./prisma
 COPY scripts/postinstall-prisma.mjs ./scripts/postinstall-prisma.mjs
-RUN npm ci --omit=dev
+RUN npm install --legacy-peer-deps --omit=dev
 
 FROM base AS runner
 ENV NODE_ENV=production
